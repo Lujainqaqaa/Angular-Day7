@@ -1,0 +1,43 @@
+<article
+  class="card"
+  [ngClass]="{
+    'in-stock': product.isAvailable,
+    'out-of-stock': !product.isAvailable,
+    'on-sale': product.discount > 0
+  }"
+>
+  <img class="product-image" [src]="product.image" [alt]="product.name">
+
+  @if (showCatalogInfo) {
+    <h2>{{ product.name | uppercase }}</h2>
+    <p>{{ product.category | titlecase }}</p>
+
+    <p>
+      {{ product.description | slice:0:55 }}@if (product.description.length > 55) {…}
+    </p>
+
+    @if (product.isAvailable) {
+      <p class="available">Available</p>
+    } @else {
+      <p class="unavailable">Out of Stock</p>
+    }
+
+    <p>Price in fils: {{ product.price * 1000 | number:'1.2-2' }}</p>
+  } @else {
+    <h2>{{ product.name | titlecase }}</h2>
+  }
+
+  <p>Price: {{ product.price | currency:'JOD':'code':'1.2-2' }}</p>
+  <p>Discount: {{ product.discount | percent }}</p>
+
+  @if (product.discount > 0) {
+    <span
+      class="badge"
+      [ngStyle]="{ 'background-color': product.discount >= 0.20 ? '#8a2752' : '#2253a0' }"
+    >
+      Special Offer
+    </span>
+  }
+
+  <button type="button" (click)="viewDetails.emit(product.id)">View Details</button>
+</article>

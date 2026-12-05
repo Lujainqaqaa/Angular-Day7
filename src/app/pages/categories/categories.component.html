@@ -1,0 +1,47 @@
+<h1>Categories</h1>
+
+<div class="category-list">
+  @for (category of categories; track category) {
+    <button
+      type="button"
+      class="category-button"
+      [ngClass]="{ 'selected': selectedCategory() === category }"
+      [attr.aria-pressed]="selectedCategory() === category"
+      (click)="selectedCategory.set(category)"
+    >
+      {{ category | titlecase }} ({{ productsInCategory(category).length }})
+    </button>
+  }
+</div>
+
+@switch (selectedCategory()) {
+  @case ('laptops') {
+    <p>Explore laptops for study, work, and gaming.</p>
+  }
+  @case ('smartphones') {
+    <p>Explore smartphones for everyday use.</p>
+  }
+  @case ('accessories') {
+    <p>Find accessories for your devices.</p>
+  }
+  @case ('gaming') {
+    <p>Discover gaming products.</p>
+  }
+  @case ('home appliances') {
+    <p>Explore home appliances.</p>
+  }
+}
+
+@if (productsInCategory(selectedCategory()).length === 0) {
+  <p>No products in this category.</p>
+} @else {
+  <div class="grid">
+    @for (product of productsInCategory(selectedCategory()); track product.id) {
+      <app-product-card
+        [product]="product"
+        [showCatalogInfo]="true"
+        (viewDetails)="openDetails($event)"
+      ></app-product-card>
+    }
+  </div>
+}

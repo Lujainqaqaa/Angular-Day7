@@ -1,0 +1,11 @@
+<h1>Products</h1>
+
+<div class="grid">
+  @for (product of products; track product.id) {
+    <app-product-card
+      [product]="product"
+      [showCatalogInfo]="true"
+      (viewDetails)="openDetails($event)"
+    ></app-product-card>
+  }
+</div>

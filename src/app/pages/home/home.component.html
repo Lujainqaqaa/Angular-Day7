@@ -1,0 +1,26 @@
+<section class="intro">
+  <h1>{{ 'welcome to electroshop' | titlecase }}</h1>
+  <p>Explore electronics, compare products, and discover special offers.</p>
+  <a class="button" routerLink="/products">Browse Products</a>
+</section>
+
+<section>
+  <h2>Shopping Statistics</h2>
+  <div class="stats">
+    <p>Total products: <strong>{{ products.length }}</strong></p>
+    <p>Available products: <strong>{{ availableCount }}</strong></p>
+    <p>Discounted products: <strong>{{ discountedCount }}</strong></p>
+  </div>
+</section>
+
+<section>
+  <h2>Featured Products</h2>
+  <div class="grid">
+    @for (product of products | slice:0:4; track product.id) {
+      <app-product-card
+        [product]="product"
+        (viewDetails)="openDetails($event)"
+      ></app-product-card>
+    }
+  </div>
+</section>
